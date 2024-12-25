@@ -1,0 +1,3 @@
+[submodule "hello-typescript"]
+	path = hello-typescript
+	url = git@bitbucket.org:pryoninc/hello-typescript.git
