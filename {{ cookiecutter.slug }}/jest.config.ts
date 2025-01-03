@@ -1,17 +1,15 @@
-import type { JestConfigWithTsJest } from 'ts-jest'
+import { createDefaultEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
+
+const esmPreset = createDefaultEsmPreset({
+  diagnostics: true
+})
 
 const config: JestConfigWithTsJest = {
-  extensionsToTreatAsEsm: ['.ts'],
-  testPathIgnorePatterns: ["/node_modules/", "/test/integrations/"],
+  ...esmPreset,
   moduleNameMapper: {
-    "^@/lib/(.*)$": "<rootDir>/src/lib/$1",
-    "^(\\.{1,2}/.*)\\.js$": '$1',
-  },
-  transform: {
-    '^.+\\.tsx?$': [
-      'ts-jest', { useESM: true }
-    ],
+    '^@pryon/{{ cookiecutter.package }}/(.*).js$': '<rootDir>/src/$1',
   }
 };
 
+console.log(config);
 export default config;

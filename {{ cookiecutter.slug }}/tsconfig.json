@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "baseUrl": "./src",
     "outDir": "./dist",
     "rootDir": "./src",
 
@@ -25,7 +24,7 @@
     // <!-- END   emitOptions -->
 
     "paths": {
-      "@/lib/*": ["./lib/*"]
+      "@pryon/{{ cookiecutter.package }}/*": ["./*"]
     }
   },
   "include": ["./src/**/*"],

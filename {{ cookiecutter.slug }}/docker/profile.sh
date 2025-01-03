@@ -34,7 +34,7 @@ export CLOUDSDK_ARTIFACTS_REPOSITORY="pryon-ui-library"
 export CLOUDSDK_ARTIFACTS_LOCATION="us-central1"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
-export GOOGLE_NPM_REGISTRY="us-central1-npm.pkg.dev"
+export GOOGLE_NPM_REGISTRY="${CLOUDSDK_ARTIFACTS_LOCATION}-npm.pkg.dev"
 
 # Docker Variables
 
@@ -53,7 +53,7 @@ if [ $CI ]; then
     gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
 fi
 
-gcloud auth print-access-token
+export NPM_TOKEN=$(gcloud auth print-access-token)
 
 # Read more about the variables that are accessible in Bitbucket Pipelines
 # during $CI.

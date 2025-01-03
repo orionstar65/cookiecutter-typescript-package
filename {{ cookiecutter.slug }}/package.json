@@ -1,25 +1,25 @@
 {
+  "name": "@pryon/{{ cookiecutter.package }}",
   "type": "module",
-  "name": "@pryon/{{ cookiecutter.slug }}",
   "version": "{{ cookiecutter.version }}",
   "author": "{{ cookiecutter.email }}",
   "license": "UNLICENSED",
   "description": "{{ cookiecutter.description }}",
-  "repository": {
-    "type": "git",
-    "url": "git+https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}.git"
-  },
-  "keywords": [
-    "typescript",
-    "package"
-  ],
-  "main": "dist/index.ts",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    "./*.js": "./dist/*.js",
+    "./*": "./dist/*.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
   "dependencies": {
     "tsx": "^4.19.2"
   },
   "devDependencies": {
-    "@pryon/{{ cookiecutter.slug }}": "file:src",
+    "@pryon/{{ cookiecutter.package }}": "file:src",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.7.5",
     "eslint": "^8",
@@ -36,8 +36,9 @@
   },
   "scripts": {
     "clean": "shx rm -rf ./dist ./.logs",
+    "prepack": "npm run build",
     "prebuild": "npm run clean",
-    "build": "tsc -b",
+    "build": "tsc --build --verbose",
     "postbuild": "tsc-alias",
     "format": "prettier --write src",
     "lint": "tslint src/**/*.ts && prettier --check src",
@@ -50,5 +51,13 @@
     "test": "jest",
     "preversion": "npm run test",
     "postversion": "git push && git push --tags"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}.git"
+  },
+  "keywords": [
+    "typescript",
+    "package"
+  ]
 }
