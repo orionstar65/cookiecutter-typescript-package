@@ -5,9 +5,8 @@
     "rootDir": "./src",
 
     // <!-- START moduleOptions -->
-    "declaration": true,
-    "lib": ["ES2022"],
-    "module": "ES2022",
+    "lib": ["ESNext"],
+    "module": "ESNext",
     "target": "ES2022",
     "moduleResolution": "Bundler",
     "esModuleInterop": true,
@@ -16,11 +15,10 @@
 
     // <!-- START emitOptions -->
     "diagnostics": true,
-    "strict": true,
-    "allowJs": true,
-    "checkJs": true,
+    "declaration": true,
     "noImplicitAny": false,
     "skipLibCheck": true,
+    "strict": true,
     // <!-- END   emitOptions -->
 
     "paths": {

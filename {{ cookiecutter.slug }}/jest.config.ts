@@ -1,15 +1,16 @@
-import { createDefaultEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
+import { createJsWithTsEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
 
-const esmPreset = createDefaultEsmPreset({
+const esmPreset = createJsWithTsEsmPreset({
   diagnostics: true
 })
 
 const config: JestConfigWithTsJest = {
   ...esmPreset,
+  verbose: true,
   moduleNameMapper: {
     '^@pryon/{{ cookiecutter.package }}/(.*).js$': '<rootDir>/src/$1',
   }
 };
 
-console.log(config);
+console.log(JSON.stringify(config, null, 2));
 export default config;

@@ -15,7 +15,15 @@
     "dist",
     "src"
   ],
-  "dependencies": {
+  "repository": {
+    "type": "git",
+    "url": "git+https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}.git"
+  },
+  "keywords": [
+    "typescript",
+    "package"
+  ],
+    "dependencies": {
     "tsx": "^4.19.2"
   },
   "devDependencies": {
@@ -35,29 +43,28 @@
     "typescript": "^5"
   },
   "scripts": {
-    "clean": "shx rm -rf ./dist ./.logs",
+    "preformat": "git diff --quiet",
+    "preinstall": "npm run login",
+    "prelogin": "npm run activate",
     "prepack": "npm run build",
-    "prebuild": "npm run clean",
-    "build": "tsc --build --verbose",
-    "postbuild": "tsc-alias",
-    "format": "prettier --write src",
-    "lint": "tslint src/**/*.ts && prettier --check src",
-    "prelogin": "./docker/profile.sh",
-    "login": "npx google-artifactregistry-auth",
-    "postlogin": "gcloud auth configure-docker \"us-docker.pkg.dev\"",
-    "show:version": "npm pkg get version --workspaces=false | tr -d \\\"",
-    "show:tag": "version=$(npm run show:version) && echo \"v${version}\"",
     "pretest": "npm run lint",
-    "test": "jest",
+    "preupdate": "git diff --quiet",
     "preversion": "npm run test",
-    "postversion": "git push && git push --tags"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}.git"
-  },
-  "keywords": [
-    "typescript",
-    "package"
-  ]
+    "activate": "./profile.sh",
+    "clean": "shx rm -rf ./dist ./.logs ./node_modules",
+    "build": "tsc --build --verbose",
+    "format": "prettier --write src",
+    "get:name": "npm pkg get name --workspaces=false | tr -d \\\"",
+    "get:semver": "npm pkg get version --workspaces=false | tr -d \\\"",
+    "get:semver:tag": "version=$(npm run version --silent) && echo \"v${version}\"",
+    "get:semver:latest": "git describe --tags $(git rev-list --tags --max-count=1)",
+    "get:home": "npm pkg get homepage --workspaces=false | tr -d \\\"",
+    "lint": "tslint src/**/*.ts && prettier --check src",
+    "login": "npx google-artifactregistry-auth",
+    "test": "jest",
+    "postclean": "npm install",
+    "postbuild": "tsc-alias",
+    "postformat": "git commit -am \"'npm run format'\"",
+    "postupdate": "git commit -am \"'npm update'\""
+  }
 }

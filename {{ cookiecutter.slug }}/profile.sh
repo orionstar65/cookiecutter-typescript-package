@@ -3,6 +3,17 @@
 # Exit if any of the intermediate steps fail
 set -e
 
+PACKAGE_NAME=$(npm run get:name --silent) || ""
+PACKAGE_VERSION=$(npm run get:semver --silent) || ""
+PACKAGE_HOME_PAGE=$(npm run get:home --silent) || ""
+
+echo "---"
+echo "- package:"
+echo "    name: $PACKAGE_NAME"
+echo "    version: $PACKAGE_VERSION"
+echo "    homepage: $PACKAGE_HOME_PAGE"
+echo "---"
+
 check_return() {
     retval=$?
     if [ $retval -ne 0 ]; then
@@ -14,7 +25,6 @@ check_return() {
 # Configure gcloud
 bitbucket_secrets() {
     mkdir -p "/var/secrets/gcloud/pryon-helm2"
-    mkdir -p "/var/secrets/pryoninc.sharepoint.com"
 
     export SECRETS_PATH="/var/secrets"
     export GOOGLE_APPLICATION_CREDENTIALS="/var/secrets/gcloud/pryon-helm2/credentials.json"
@@ -22,8 +32,6 @@ bitbucket_secrets() {
     # gcloud credentials
     echo "${SA_PRYON_HELM2_GCLOUD_API_KEYFILE}" |
         base64 --decode > "/var/secrets/gcloud/pryon-helm2/credentials.json"
-    echo "${SA_PRYONINC_SHAREPOINT_COM}" |
-        base64 --decode > "/var/secrets/pryoninc.sharepoint.com/credentials.json"
 
     # list secrets
     ls -R /var/secrets
@@ -36,15 +44,10 @@ export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
 export GOOGLE_NPM_REGISTRY="${CLOUDSDK_ARTIFACTS_LOCATION}-npm.pkg.dev"
 
-# Docker Variables
-
-export NPM_REGISTRY="https://${GOOGLE_NPM_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${CLOUDSDK_ARTIFACTS_REPOSITORY}/"
-
-# TODO: Support multiple image builds.
+# Read more about the variables that are accessible in Bitbucket Pipelines
+# during $CI.
 #
-#   Probably best to create a `pipeline.sh` file that `source` imports the rest
-#   of the pipeline step code and loops over variables. (Keeps it decoupled from
-#   the implementation of the steps.)
+#    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
 #
 if [ $CI ]; then
     export PATH="/usr/bin:$PATH"
@@ -54,9 +57,4 @@ if [ $CI ]; then
 fi
 
 export NPM_TOKEN=$(gcloud auth print-access-token)
-
-# Read more about the variables that are accessible in Bitbucket Pipelines
-# during $CI.
-#
-#    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
-#
+export NPM_REGISTRY="https://${GOOGLE_NPM_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${CLOUDSDK_ARTIFACTS_REPOSITORY}/"

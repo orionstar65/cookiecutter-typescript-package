@@ -24,16 +24,16 @@ definitions:
           - dist/**
           - node_modules/**
         script:
-          - ./docker/profile.sh
+          - npm run activate
           - npm install
           - npm run build
 
-    - step: &test
+   - step: &test
         <<: *base-step
         name: Test
         script:
-          - ./docker/profile.sh
-          - npm install
+          - npm run activate
+          - npm install --include=dev
           - npm run lint
           - SECRETS_PATH="/var/secrets" npm run test
 
@@ -41,7 +41,7 @@ definitions:
         <<: *base-step
         name: Release
         script:
-          - ./docker/profile.sh
+          - npm run activate
           - npm run login
           - npm publish --registry $NPM_REGISTRY
 
