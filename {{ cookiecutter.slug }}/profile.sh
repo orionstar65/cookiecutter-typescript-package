@@ -22,16 +22,14 @@ check_return() {
     fi
 }
 
-# Configure gcloud
 bitbucket_secrets() {
-    mkdir -p "/var/secrets/gcloud/pryon-helm2"
-
     export SECRETS_PATH="/var/secrets"
-    export GOOGLE_APPLICATION_CREDENTIALS="/var/secrets/gcloud/pryon-helm2/credentials.json"
+    export GOOGLE_APPLICATION_CREDENTIALS="${SECRETS_PATH}/gcloud/pryon-helm2/credentials.json"
 
     # gcloud credentials
+    mkdir -p $(dirname "${GOOGLE_APPLICATION_CREDENTIALS}")
     echo "${SA_PRYON_HELM2_GCLOUD_API_KEYFILE}" |
-        base64 --decode > "/var/secrets/gcloud/pryon-helm2/credentials.json"
+        base64 --decode > "${GOOGLE_APPLICATION_CREDENTIALS}"
 
     # list secrets
     ls -R /var/secrets

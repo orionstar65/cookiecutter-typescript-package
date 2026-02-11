@@ -6,11 +6,15 @@ const esmPreset = createJsWithTsEsmPreset({
 
 const config: JestConfigWithTsJest = {
   ...esmPreset,
-  verbose: true,
   moduleNameMapper: {
     '^@pryon/{{ cookiecutter.package }}/(.*).js$': '<rootDir>/src/$1',
-  }
+  },
+  transformIgnorePatterns: ['node_modules'],
+  testPathIgnorePatterns: [
+    "node_modules",
+    "dist",
+    ".scratch",
+  ],
 };
 
-console.log(JSON.stringify(config, null, 2));
 export default config;
