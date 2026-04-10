@@ -56,7 +56,7 @@ replay() {
 }
 
 main() {
-  [[ -f .replay.json ]] && replay || generate
+  [ -f .replay.json ] && replay || generate
   # Copy the latest replay file from the cookiecutter cache to the project directory
   cp ~/.cookiecutter_replay/cookiecutter-typescript-package.json .replay.json
 }
