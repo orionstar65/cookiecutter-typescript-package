@@ -1,6 +1,11 @@
 #! /bin/bash
 set +e  # Disable exit-on-error
 
+copyReplay() {
+  # Copy the latest replay file from the cookiecutter cache to the project directory
+  cp ~/.cookiecutter_replay/cookiecutter-typescript-package.json .replay.json
+}
+
 generate() {
   # Create a git repository in the local package directory.
   # Install the project so that we can start using `npm run`
@@ -33,15 +38,13 @@ EOF
   }
 
   # MAIN
-  init
-  commit
-  remote
+  init && copyReplay && commit && remote
 }
 
 replay() {
   # Restore any files that should be replay ignored
-  ignore() {
-    cat .replayignore | xargs -I {} git restore {}
+  replayignore() {
+    cat .replayignore | xargs -I {} sh -c "git restore {} || :"
   }
 
   # Commit a message that the template was replayed
@@ -51,14 +54,8 @@ replay() {
   }
 
   # MAIN
-  ignore
-  commit
+  replayignore && copyReplay && commit
 }
 
-main() {
-  [ -f .replay.json ] && replay || generate
-  # Copy the latest replay file from the cookiecutter cache to the project directory
-  cp ~/.cookiecutter_replay/cookiecutter-typescript-package.json .replay.json
-}
-
-main
+# MAIN
+[ -f .replay.json ] && replay || generate
