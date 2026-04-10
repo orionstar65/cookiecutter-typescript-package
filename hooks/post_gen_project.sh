@@ -13,6 +13,7 @@ main() {
     # Install the project so that we can start using `npm run`
     npm install
     claude -p "/init"
+    cp ~/.cookiecutter_replay/cookiecutter-typescript-package.json .replay.json
   }
 
   commit() {

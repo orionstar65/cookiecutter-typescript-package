@@ -1,3 +1,0 @@
-{
-  "cookiecutter": {{ cookiecutter | publics | tojson(indent=4) }}
-}
