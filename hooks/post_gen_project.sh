@@ -56,19 +56,9 @@ replay() {
 }
 
 main() {
-  # Check if .replay.json already exists (i.e. the project existed previously)
-  shouldReplay=(( stat .replay.json >/dev/null 2>&1 ))
-
+  [[ -f .replay.json ]] && replay || generate
   # Copy the latest replay file from the cookiecutter cache to the project directory
   cp ~/.cookiecutter_replay/cookiecutter-typescript-package.json .replay.json
-
-  # If the project existed previously, replay the changes
-  if [ $shouldReplay -eq 0 ]; then
-    replay
-  else
-    # Otherwise, generate a new project
-    generate
-  fi
 }
 
 main
