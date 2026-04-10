@@ -3,28 +3,26 @@
 # Exit if any of the intermediate steps fail
 set -e
 
-PACKAGE_NAME=$(npm run get:name --silent) || ""
-PACKAGE_VERSION=$(npm run get:semver --silent) || ""
-PACKAGE_HOME_PAGE=$(npm run get:home --silent) || ""
+export PACKAGE_NAME=$(npm run get:name --silent) || ""
+export PACKAGE_VERSION=$(npm run get:version --silent) || ""
+export PACKAGE_HOME_PAGE=$(npm run get:home --silent) || ""
 
 echo "---"
-echo "- package:"
-echo "    name: $PACKAGE_NAME"
-echo "    version: $PACKAGE_VERSION"
-echo "    homepage: $PACKAGE_HOME_PAGE"
+echo "name: $PACKAGE_NAME"
+echo "version: $PACKAGE_VERSION"
+echo "homepage: $PACKAGE_HOME_PAGE"
 echo "---"
 
-check_return() {
-    retval=$?
-    if [ $retval -ne 0 ]; then
-        echo "Error: $retval"
-        exit $retval
+function skip_ci() {
+    if [[ $(git log -1 --pretty=%B) =~ (\[skip ci\]) ]]; then
+        echo "Skipping CI"
+        exit 1
     fi
 }
 
 bitbucket_secrets() {
     export SECRETS_PATH="/var/secrets"
-    export GOOGLE_APPLICATION_CREDENTIALS="${SECRETS_PATH}/gcloud/pryon-helm2/credentials.json"
+    export GOOGLE_APPLICATION_CREDENTIALS="${SECRETS_PATH}/gcloud/credentials.json"
 
     # gcloud credentials
     mkdir -p $(dirname "${GOOGLE_APPLICATION_CREDENTIALS}")
@@ -39,17 +37,17 @@ bitbucket_secrets() {
 export CLOUDSDK_ARTIFACTS_REPOSITORY="pryon-ui-library"
 export CLOUDSDK_ARTIFACTS_LOCATION="us-central1"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
-export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
+export CLOUDSDK_CORE_PROJECT="operations-214718"
 export GOOGLE_NPM_REGISTRY="${CLOUDSDK_ARTIFACTS_LOCATION}-npm.pkg.dev"
 
 # Read more about the variables that are accessible in Bitbucket Pipelines
 # during $CI.
 #
-#    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
+#   https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
 #
 if [ $CI ]; then
     export PATH="/usr/bin:$PATH"
-
+    skip_ci
     bitbucket_secrets
     gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
 fi

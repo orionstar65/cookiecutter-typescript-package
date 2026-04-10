@@ -3,7 +3,7 @@ options:
   max-time: 5
 
 image:
-  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-nodejs:0.5.0-main.1144
+  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-nodejs
   username: _json_key_base64
   password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
 
@@ -17,41 +17,35 @@ definitions:
           - node
           - secrets
 
-    - step: &build
+    - step: &test
         <<: *base-step
-        name: Build
+        name: Test
         artifacts:
+          - build/**
           - dist/**
           - node_modules/**
         script:
-          - npm run activate
+          - source ./profile.sh
+          - npm run login
           - npm install
-          - npm run build
-
-   - step: &test
-        <<: *base-step
-        name: Test
-        script:
-          - npm run activate
-          - npm install --include=dev
-          - npm run lint
-          - SECRETS_PATH="/var/secrets" npm run test
+          - npm pack
+          - npm test
 
     - step: &release
         <<: *base-step
         name: Release
         script:
-          - npm run activate
+          - source ./profile.sh
           - npm run login
-          - npm publish --registry $NPM_REGISTRY
+          - PACK_FILE=$(ls build/*.tgz | head -n 1)
+          - npm publish "./$PACK_FILE" --registry $NPM_REGISTRY
+
 
 pipelines:
   default:
-    - step: *build
     - step: *test
 
   tags:
     v*:
-      - step: *build
       - step: *test
       - step: *release

@@ -1,10 +1,9 @@
 {
-    "author": "Christian DiMare-Baits",
-    "username": "cdimarebaits",
-    "email": "{{ cookiecutter.username }}@pryoninc.com",
-    "name": "Hello Package",
-    "slug": "{{ cookiecutter.name | slugify }}",
-    "package": "{{ cookiecutter.slug }}",
-    "version": "0.0.0",
-    "description": "Example package template."
+  "author": "Christian DiMare-Baits",
+  "username": "cdimarebaits",
+  "email": "{{ cookiecutter.username }}@pryoninc.com",
+  "name": "Hello Package",
+  "slug": "{{ cookiecutter.name | slugify }}",
+  "version": "0.0.0",
+  "description": "Example package template."
 }

@@ -1,0 +1,7 @@
+{
+  {% for key, value in cookiecutter|items|sort(attribute='0') %}
+  {%- if not key.startswith('_') %}
+  "{{ key }}": {{ value | tojson }}{% if not loop.last %},{% endif %}
+  {%- endif -%}
+  {% endfor %}
+}
