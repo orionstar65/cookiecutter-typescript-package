@@ -42,6 +42,10 @@ EOF
 }
 
 replay() {
+  if [ -f /tmp/{{cookiecutter.slug}}.replayignore ]; then
+    mv /tmp/{{cookiecutter.slug}}.replayignore .replayignore
+  fi
+
   # Restore any files that should be replay ignored
   replayignore() {
     cat .replayignore | xargs -I {} sh -c "git restore {} || :"
