@@ -1,2 +1,5 @@
 #! /bin/bash
-[ -f .replayignore ] && mv .replayignore /tmp/{{cookiecutter.slug}}/.replayignore || :
+if [ -f .replayignore ]; then
+  mkdir -p /tmp/{{cookiecutter.slug}}
+  mv .replayignore /tmp/{{cookiecutter.slug}}/
+fi
