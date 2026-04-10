@@ -4,6 +4,10 @@
   "compilerOptions": {
     "rootDir": "./src",
     "outDir": "./dist",
+    "paths": {
+      "@pryon/{{ cookiecutter.slug }}": ["./src"]
+    },
+
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
@@ -11,9 +15,6 @@
     "declaration": true,
     "diagnostics": true,
     "lib": ["dom"],
-    "paths": {
-      "@pryon/{{ cookiecutter.slug }}": ["./src"]
-    },
     "types": ["node", "vitest/config"]
   },
   "include": ["src"],
