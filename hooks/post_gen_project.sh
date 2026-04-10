@@ -47,14 +47,8 @@ replay() {
     cat .replayignore | xargs -I {} sh -c "git restore {} || :"
   }
 
-  # Commit a message that the template was replayed
-  commit() {
-    git add .
-    git commit -m "Replayed from pryoninc:cookiecutter-typescript-package"
-  }
-
   # MAIN
-  replayignore && copyReplay && commit
+  replayignore && copyReplay
 }
 
 # MAIN
