@@ -1,1 +1,2 @@
-[ -f .replayignore ] && mv .replayignore /tmp/{{cookiecutter.slug}}.replayignore || :
+#! /bin/bash
+[ -f .replayignore ] && mv .replayignore /tmp/{{cookiecutter.slug}}/.replayignore || :
