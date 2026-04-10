@@ -3,82 +3,54 @@
 Cookiecutter Typescript Package is a `cookiecutter` template that makes generating
 new Python packages at Pryon easier and more standardized!
 
-Follow the [Setting up TypeScript][0] instructions to ensure you have `cookiecutter`
-configured according to Pryon Python Standards.
+## Prerequisites
+
+- Bitbucket Access
+- Install `Node.js (LTS)`
+- Install `TypeScript`
+- `pip install cookiecutter`
 
 ## Usage
 
-Assuming you've completed [Setting Up TypeScript][0], you should be able to target
-the `pryoninc` alias to render this as the base template for your new package.
+[`cookiecutter`][0] prompts you for variables listed in this template's
+`cookiecutter.json`.
 
 ```shell
-cdimarebaits@JC4DTD9T9W cookiecutter-typescript-package % cookiecutter pryoninc:cookiecutter-typescript-express
+$ cookiecutter pryoninc:cookiecutter-typescript-express
 You've downloaded /Users/cdimarebaits/.cookiecutters/cookiecutter-typescript-package before. Is it okay to delete and re-download it? [y/n] (y):
 Enter passphrase for key '/Users/cdimarebaits/.ssh/id_rsa':
-  [1/8] author (Christian DiMare-Baits):
-  [2/8] username (cdimarebaits):
-  [3/8] email (cdimarebaits@pryoninc.com):
-  [4/8] name (Hello Package): Test Package
-  [5/8] slug (test-package):
-  [6/8] package (test_package):
-  [7/8] version (0.1.0):
-  [8/8] description (Example package template.):
-Initialized empty Git repository in /Users/cdimarebaits/Documents/bitbucket.org/pryoninc/projects/templates/cookiecutter-typescript-package/test-package/.git/
-[main (root-commit) b4eca7b] Generated from pryoninc:cookiecutter-typescript-package
- 17 files changed, 8155 insertions(+)
- create mode 100644 .dockerignore
- create mode 100644 .gitignore
- create mode 100644 .npmrc
- create mode 100644 Dockerfile
- create mode 100644 README.md
- create mode 100644 TODO.md
- create mode 100644 bitbucket-pipelines.yaml
- create mode 100644 docker-compose.yaml
- create mode 100644 eslint.config.mjs
- create mode 100644 jest.config.js
- create mode 100644 package-lock.json
- create mode 100644 package.json
- create mode 100644 src/index.ts
- create mode 100644 src/routes.ts
- create mode 100644 src/settings.ts
- create mode 100644 test/pass.test.ts
- create mode 100644 tsconfig.json
+  [1/7] author (Christian DiMare-Baits):
+  [2/7] username (cdimarebaits):
+  [3/7] email (cdimarebaits@pryoninc.com):
+  [4/7] name (Hello Package): Test Package
+  [5/7] slug (test-package):
+  [6/7] version (0.0.0):
+  [7/7] description (Example package template.):
 
-added 534 packages, and audited 535 packages in 2s
-
-84 packages are looking for funding
-  run `npm fund` for details
-
-found 0 vulnerabilities
+...
 ```
 
 The new package is generated in your current working directory.
 
 ```shell
-cdimarebaits@JC4DTD9T9W cookiecutter-typescript-package % ls test-package
-total 312K
-   0 drwxr-xr-x 12 cdimarebaits staff  384 Nov 13 10:29 .git/
-   0 drwxr-xr-x  5 cdimarebaits staff  160 Nov 13 10:29 src/
-   0 drwxr-xr-x  3 cdimarebaits staff   96 Nov 13 10:29 test/
-4.0K -rw-r--r--  1 cdimarebaits staff   52 Nov 13 10:29 .dockerignore
-   0 -rw-r--r--  1 cdimarebaits staff    0 Nov 13 10:29 .env
-4.0K -rw-r--r--  1 cdimarebaits staff 2.1K Nov 13 10:29 .gitignore
-4.0K -rw-r--r--  1 cdimarebaits staff  275 Nov 13 10:29 .npmrc
-4.0K -rw-r--r--  1 cdimarebaits staff  316 Nov 13 10:29 Dockerfile
-4.0K -rw-r--r--  1 cdimarebaits staff  111 Nov 13 10:29 README.md
-4.0K -rw-r--r--  1 cdimarebaits staff   78 Nov 13 10:29 TODO.md
-4.0K -rw-r--r--  1 cdimarebaits staff 2.6K Nov 13 10:29 bitbucket-pipelines.yaml
-4.0K -rw-r--r--  1 cdimarebaits staff  375 Nov 13 10:29 docker-compose.yaml
-4.0K -rw-r--r--  1 cdimarebaits staff  217 Nov 13 10:29 eslint.config.mjs
-4.0K -rw-r--r--  1 cdimarebaits staff  155 Nov 13 10:29 jest.config.js
-264K -rw-r--r--  1 cdimarebaits staff 262K Nov 13 10:29 package-lock.json
-4.0K -rw-r--r--  1 cdimarebaits staff 1.9K Nov 13 10:29 package.json
-4.0K -rw-r--r--  1 cdimarebaits staff  290 Nov 13 10:29 tsconfig.json
+$ ls ./test-package
+total 208K
+   0 drwxr-xr-x 3 cdimarebaits staff   96 Dec 24  2024 src/
+   0 drwxr-xr-x 4 cdimarebaits staff  128 Apr  9 22:11 test/
+   0 -rw-r--r-- 1 cdimarebaits staff    0 Apr  9 22:09 .env
 ...
 ```
 
-Due to the `hooks/post_gen_project.sh` hook, you should have a new git repository
-on your local machine that you can publish to Bitbucket when you're ready.
+## Hooks
+
+`cookiecutter` runs any [`hooks`][1] around the rendering process configured by
+the template.
+
+The `post_gen_hook.sh` runs after the template is rendered and:
+
+- initializes `git`, `claude`, and `node_modules`;
+- generates an initial commit; and
+- soft-attempts to push to Bitbucket.
 
 ```shell
 $ cd ./test-express && git log
@@ -87,6 +59,25 @@ Author: Christian DiMare-Baits <cdimarebaits@pryoninc.com>
 Date:   Mon Aug 26 09:51:32 2024 -0500
 
     Generated from pryoninc:cookiecutter-typescript-package
+
 ```
 
-[0]: https://pryoninc.atlassian.net/wiki/x/MgBbjw
+## Replay
+
+`cookiecutter` supports [`--replay / --replay-file`][2] flags to enable you to
+re-render a template with the same inputs. This is useful when you want to
+distribute templated changes to a large number of output projects.
+
+`cookiecutter` _does not_ retain a complete history of your renders for you; it
+only caches the previous run.
+
+This template includes the following files to support `replay`-ability:
+
+- `.replay.json`: Target `--replay-file` containing the repos previous inputs.
+- `.replayignore`: Tells `post_gen_hook.sh` which files not to overwrite.
+
+> NOTE: `.replayignore` is a custom feature of Pryon's templates
+
+[0]: https://cookiecutter.readthedocs.io/en/stable/README.html
+[1]: https://cookiecutter.readthedocs.io/en/stable/advanced/hooks.html
+[2]: https://cookiecutter.readthedocs.io/en/stable/advanced/replay.html
