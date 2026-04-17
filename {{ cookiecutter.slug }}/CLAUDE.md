@@ -23,13 +23,13 @@ test/       # Unit + integration tests
 ## Commands (in rendered projects / hello-typescript)
 
 ```bash
-npm run login     # Authenticate `npm install` with Google Artifact Registry
 npm install       # Install dependencies
 npm run build     # tsc + tsc-alias (postbuild rewrites path aliases)
 npm run check     # Type-check only (tsc --noEmit)
-npm run lint      # ESLint + Prettier check on src/
-npm run format    # Auto-fix: Prettier + ESLint on src/ and .md files
 npm run clean     # git clean everything except .env files
+npm run format    # Auto-fix: Prettier + ESLint on src/ and .md files
+npm run lint      # ESLint + Prettier check on src/
+npm run login     # Authenticate `npm install` with Google Artifact Registry
 npm run shell     # Interactive tsx REPL
 npm test          # Lint (pretest hook) then Vitest with coverage
 ```

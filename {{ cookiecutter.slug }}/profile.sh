@@ -39,6 +39,7 @@ export CLOUDSDK_ARTIFACTS_LOCATION="us-central1"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 export CLOUDSDK_CORE_PROJECT="operations-214718"
 export GOOGLE_NPM_REGISTRY="${CLOUDSDK_ARTIFACTS_LOCATION}-npm.pkg.dev"
+export NPM_REGISTRY="https://${GOOGLE_NPM_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${CLOUDSDK_ARTIFACTS_REPOSITORY}/"
 
 # Read more about the variables that are accessible in Bitbucket Pipelines
 # during $CI.
@@ -48,9 +49,10 @@ export GOOGLE_NPM_REGISTRY="${CLOUDSDK_ARTIFACTS_LOCATION}-npm.pkg.dev"
 if [ $CI ]; then
     export PATH="/usr/bin:$PATH"
     skip_ci
+
     bitbucket_secrets
     gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
+    export NPM_TOKEN=$(gcloud auth print-access-token)
 fi
 
-export NPM_TOKEN=$(gcloud auth print-access-token)
-export NPM_REGISTRY="https://${GOOGLE_NPM_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${CLOUDSDK_ARTIFACTS_REPOSITORY}/"
+

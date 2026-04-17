@@ -16,7 +16,7 @@ new Python packages at Pryon easier and more standardized!
 `cookiecutter.json`.
 
 ```shell
-$ cookiecutter pryoninc:cookiecutter-typescript-express
+$ cookiecutter pryoninc:cookiecutter-typescript-package
 You've downloaded /Users/cdimarebaits/.cookiecutters/cookiecutter-typescript-package before. Is it okay to delete and re-download it? [y/n] (y):
 Enter passphrase for key '/Users/cdimarebaits/.ssh/id_rsa':
   [1/7] author (Christian DiMare-Baits):
@@ -53,7 +53,7 @@ The `post_gen_hook.sh` runs after the template is rendered and:
 - soft-attempts to push to Bitbucket.
 
 ```shell
-$ cd ./test-express && git log
+$ cd ./test-package && git log
 commit 665f447c5a5188dcf972ed9cf19abe980f5bcdd2 (HEAD -> main)
 Author: Christian DiMare-Baits <cdimarebaits@pryoninc.com>
 Date:   Mon Aug 26 09:51:32 2024 -0500

@@ -9,6 +9,7 @@
     },
 
     "module": "ESNext",
+    "target": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "noImplicitAny": false,
